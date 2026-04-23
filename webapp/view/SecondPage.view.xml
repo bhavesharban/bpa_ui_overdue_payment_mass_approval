@@ -1,0 +1,677 @@
+<mvc:View
+    controllerName="overduepaymentapproval.controller.SecondPage"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:core="sap.ui.core"
+    xmlns:m="sap.m"
+    xmlns="sap.uxap"
+    xmlns:layout="sap.ui.layout"
+    xmlns:f="sap.ui.layout.form"
+    height="100%"
+    xmlns:ui="sap.ui.table"
+    xmlns:tnt="sap.tnt"
+    xmlns:u="sap.ui.unified"
+    displayBlock="true"
+    xmlns:table="sap.ui.table"
+>
+    <!-- <m:App id="secondPageApp"> -->
+        <m:Page>
+        <m:customHeader >
+        <m:Bar visible="false">
+            <m:contentMiddle>
+                <m:Title text="Payment Details" />
+            </m:contentMiddle>
+            <m:contentRight>
+                <m:Button 
+                    icon="sap-icon://decline" 
+                    type="Transparent"
+                    tooltip="Close"
+                    press="onClosePage" />
+            </m:contentRight>
+        </m:Bar>
+    </m:customHeader>
+            <m:content>
+                <ObjectPageLayout
+                    enableLazyLoading="false"
+                    showEditHeaderButton="false"
+                    editHeaderButtonPress="handleEditBtnPress"
+                >
+                    <headerTitle>
+                        <ObjectPageDynamicHeaderTitle>
+                            <expandedHeading>
+                            
+                                <m:HBox
+                                    alignItems="Center"
+                                    renderType="Bare"
+                                >
+                                    <m:Title
+                                        text="Document Number : {path : 'context>/header_details/sap_doc_number', formatter : '.formatter.getNullDetails'}"
+                                        wrapping="true"
+                                    />
+
+                                    <m:ObjectStatus
+                                        text="{path: 'context>/header_details/due_date', formatter: '.formatter.getDueDateDiffText'
+                                                }"
+                                        state="{path: 'context>/header_details/due_date', formatter: '.formatter.getDueDateDiffState'
+                                                }"
+                                        class="sapUiTinyMarginBegin"
+                                    />
+                                </m:HBox>
+
+                                <!-- <m:Title
+                                    text="Document Number : {path : 'context>/header_details/sap_doc_number', formatter : '.formatter.getNullDetails'}"
+                                    wrapping="true"
+                                /> -->
+                            </expandedHeading>
+                            <snappedHeading>
+                                <m:FlexBox
+                                    fitContainer="true"
+                                    alignItems="Center"
+                                >
+                                    <m:HBox
+                                        alignItems="Center"
+                                        renderType="Bare"
+                                    >
+                                        <m:Title
+                                            text="Document Number : {path : 'context>/header_details/sap_doc_number', formatter : '.formatter.getNullDetails'}"
+                                            wrapping="true"
+                                        />
+
+                                        <m:ObjectStatus
+                                            text="{path: 'context>/header_details/due_date', formatter: '.formatter.getDueDateDiffText'
+                                                }"
+                                            state="{path: 'context>/header_details/due_date', formatter: '.formatter.getDueDateDiffState'
+                                                }"
+                                            class="sapUiTinyMarginBegin"
+                                        />
+                                    </m:HBox>
+                                </m:FlexBox>
+                            </snappedHeading>
+                            <navigationActions>
+							<m:OverflowToolbarButton type="Transparent" icon="sap-icon://full-screen" press="handleFullScreen" id="idScreenSizeBtn" tooltip="Enter Full Screen Mode"/>
+							<!-- <m:OverflowToolbarButton type="Transparent" icon="sap-icon://exit-full-screen" press="handleExitFullScreen" id="exitFullScreenBtn" tooltip="Exit Full Screen Mode" visible="{= ${/actionButtonsInfo/midColumn/exitFullScreen} !== null }"/> -->
+							<m:OverflowToolbarButton type="Transparent" icon="sap-icon://decline" press="onClosePage"  tooltip="Close middle column" visible="{= ${/actionButtonsInfo/midColumn/closeColumn} !== null }"/>
+						</navigationActions>
+
+                            <!-- <expandedContent>
+                            <m:Text
+                                text="Request Number : {context>/header_details/request_number} - {path : 'context>/ReasonCode', formatter: '.formatter.formatTitle'}"
+                            />
+                        </expandedContent>
+                        <snappedContent>
+                            <m:Text
+                                text="Request Number : {context>/header_details/request_number} - {path : 'context>/ReasonCode', formatter: '.formatter.formatTitle'}"
+                            />
+                        </snappedContent>
+                        <snappedTitleOnMobile>
+                            <m:Title
+                                text="Request Number : {context>/header_details/request_number} - {path : 'context>/ReasonCode', formatter: '.formatter.formatTitle'}"
+                            />
+                        </snappedTitleOnMobile> -->
+                            <actions>
+                                <!-- <m:Button icon="sap-icon://nav-back" text="Back" press="onNavBack" type="Transparent"></m:Button> -->
+                            </actions>
+                        </ObjectPageDynamicHeaderTitle>
+                    </headerTitle>
+                    <sections>
+                        <ObjectPageSection title="Payment Header Details">
+                            <!--<MessageStrip id="sbMsgId" text="test" showIcon="true" showCloseButton="true" visible="true" class="sapUiMediumMarginBottom"></MessageStrip>-->
+                            <subSections>
+                                <ObjectPageSubSection>
+                                    <m:VBox>
+                                        <m:MessageStrip
+                                            text="Approver Comment : {path : 'context>/approval_details/prev_comment', formatter : '.formatter.getNullDetails'}"
+                                            type="Information"
+                                            showIcon="true"
+                                        />
+                                        <f:SimpleForm
+                                            labelSpanL="5"
+                                            labelSpanM="5"
+                                            labelSpanXL="5"
+                                            editable="false"
+                                            layout="ResponsiveGridLayout"
+                                            columnsM="2"
+                                            columnsL="3"
+                                            columnsXL="4"
+                                            class="formHiddenTitle sapUiFormContainerTitle sapUiFormTitle"
+                                        >
+                                            <core:Title text="" />
+                                            <m:Label
+                                                text="Document Number"
+                                                design="Bold"
+                                            />
+                                            <m:Text
+                                                text="{path : 'context>/header_details/sap_doc_number', formatter : '.formatter.getNullDetails'}"
+                                            />
+                                            <!-- <m:HBox
+                                                alignItems="Center"
+                                                renderType="Bare"
+                                            >
+                                                <m:Text
+                                                    text="{path : 'context>/header_details/sap_doc_number', formatter : '.formatter.getNullDetails'}"
+                                                />
+
+                                                <m:ObjectStatus
+                                                    text="{path: 'context>/header_details/due_date', formatter: '.formatter.getDueDateDiffText'
+                                                }"
+                                                    state="{path: 'context>/header_details/due_date', formatter: '.formatter.getDueDateDiffState'
+                                                }"
+                                                    class="sapUiTinyMarginBegin"
+                                                />
+                                            </m:HBox> -->
+                                            <m:Label
+                                                text="Supplier"
+                                                design="Bold"
+                                            />
+                                            <m:Text
+                                                text="{path : 'context>/header_details/supplier', formatter : '.formatter.getNullDetails'}"
+                                            />
+
+                                            <m:Label
+                                                text="Supplier Name"
+                                                design="Bold"
+                                            />
+                                            <m:Text
+                                                text="{path : 'context>/header_details/supplier_name', formatter : '.formatter.getNullDetails'}"
+                                            />
+
+                                            <m:Label
+                                                text="Supplier Invoice"
+                                                design="Bold"
+                                            />
+                                            <m:Text
+                                                text="{path : 'context>/header_details/supplier_invoice', formatter : '.formatter.getNullDetails'}"
+                                            />
+
+                                            <m:Label
+                                                text="Document Date"
+                                                design="Bold"
+                                            />
+                                            <m:Text
+                                                text="{path : 'context>/header_details/document_date', formatter : '.formatter.getNullDetails'}"
+                                            />
+                                            <m:Label
+                                                text="Posting Date"
+                                                design="Bold"
+                                            />
+                                            <m:Text
+                                                text="{path : 'context>/header_details/posting_date', formatter : '.formatter.getNullDetails'}"
+                                            />
+                                            <m:Label
+                                                text="Account Type"
+                                                design="Bold"
+                                            />
+                                            <m:Text
+                                                text="{path : 'context>/header_details/account_type', formatter : '.formatter.getNullDetails'}"
+                                            />
+                                            <m:Label
+                                                text="Document Type"
+                                                design="Bold"
+                                            />
+                                            <m:Text
+                                                text="{path : 'context>/header_details/payment_document', formatter : '.formatter.getNullDetails'}"
+                                            />
+                                            <m:Label
+                                                text="Plant"
+                                                design="Bold"
+                                            />
+                                            <m:Text
+                                                text="{path : 'context>/header_details/plant', formatter : '.formatter.getNullDetails'}"
+                                            />
+
+                                            <core:Title text="" />
+
+                                            <m:Label
+                                                text="Due Date"
+                                                class="boldText"
+                                                
+                                            />
+                                            <m:HBox
+                                                alignItems="Center"
+                                                renderType="Bare"
+                                            >
+                                            
+                                                <m:Text
+                                                text="{path : 'context>/header_details/due_date', formatter : '.formatter.getNullDetails'}"
+                                                class="boldText"
+                                            />
+                                                <!-- <m:DatePicker
+                                                    value="{
+                                                        path: 'context>/header_details/due_date',
+                                                        type: 'sap.ui.model.type.Date',
+                                                        formatOptions: {
+                                                            pattern: 'dd-MM-yyyy'
+                                                        }
+                                                    }"
+                                                    displayFormat="dd-MM-yyyy"
+                                                    valueFormat="yyyy-MM-dd"
+                                                    placeholder="Select Due Date"
+                                                    class="boldText"
+                                                    width="11rem"
+                                                /> -->
+
+                                                <m:ObjectStatus
+                                                    text="{path: 'context>/header_details/due_date', formatter: '.formatter.getDueDateDiffText'
+                                                }"
+                                                    state="{path: 'context>/header_details/due_date', formatter: '.formatter.getDueDateDiffState'
+                                                }"
+                                                    class="sapUiTinyMarginBegin"
+                                                    inverted="false"
+                                                    icon="false"
+                                                />
+                                            </m:HBox>
+
+                                            <m:Label
+                                                text="Company Code"
+                                                design="Bold"
+                                            />
+                                            <m:Text
+                                                text="{path : 'context>/header_details/company_code', formatter : '.formatter.getNullDetails'}"
+                                            />
+
+                                            <m:Label
+                                                text="Payment Method"
+                                                design="Bold"
+                                            />
+                                            <!-- <m:Text
+                                            text="{path : 'context>/header_details/payment_method', formatter: '.formatter.formatStringDate'}"
+                                        /> -->
+                                            <m:Text
+                                                text="{path : 'context>/header_details/payment_method', formatter : '.formatter.getNullDetails'}"
+                                            />
+
+                                            <m:Label
+                                                text="Payment Status"
+                                                design="Bold"
+                                            />
+                                            <m:Text
+                                                text="{path : 'context>/header_details/payment_blocking_reason', formatter : '.formatter.getNullDetails'}"
+                                            />
+                                            <m:Label
+                                                text="Payment term"
+                                                design="Bold"
+                                            />
+                                            <m:Text
+                                                text="{path : 'context>/header_details/payment_term', formatter : '.formatter.getNullDetails'}"
+                                            />
+                                            <m:Label
+                                                text="Material Code"
+                                                design="Bold"
+                                            />
+                                            <m:Text
+                                                text="{path : 'context>/header_details/material_code', formatter : '.formatter.getNullDetails'}"
+                                            />
+                                            <m:Label
+                                                text="Material Description"
+                                                design="Bold"
+                                            />
+                                            <m:Text
+                                                text="{path : 'context>/header_details/material_desc', formatter : '.formatter.getNullDetails'}"
+                                            />
+                                            <m:Label
+                                                text="PO Number"
+                                                design="Bold"
+                                            />
+                                            <m:Text
+                                                text="{path : 'context>/header_details/po_number', formatter : '.formatter.getNullDetails'}"
+                                            />
+                                            <m:Label
+                                                text="GRN Number"
+                                                design="Bold"
+                                            />
+                                            <m:Text
+                                                text="{path : 'context>/header_details/grn_number', formatter : '.formatter.getNullDetails'}"
+                                            />
+
+                                            <m:Label
+                                                text="Profit Center"
+                                                design="Bold"
+                                            />
+                                            <m:Text
+                                                text="{path : 'context>/header_details/amount_in_doc_currency_text', formatter : '.formatter.getNullDetails'}"
+                                            />
+
+                                            <core:Title text="" />
+
+                                            <m:Label
+                                                text="Fiscal Year"
+                                                design="Bold"
+                                            />
+                                            <m:Text
+                                                text="{path : 'context>/header_details/fiscal_year', formatter : '.formatter.getNullDetails'}"
+                                            />
+
+                                            <m:Label
+                                                text="Amount in Document Currency"
+                                                design="Bold"
+                                            />
+                                            <m:Text
+                                                text="{path : 'context>/header_details/amount_in_doc_currency', formatter : '.formatter.getNullDetails'}"
+                                            />
+                                            <m:Label
+                                                text="Document Currency"
+                                                design="Bold"
+                                            />
+                                            <m:Text
+                                                text="{path : 'context>/header_details/document_currency', formatter : '.formatter.getNullDetails'}"
+                                            />
+                                            <m:Label
+                                                text="Reference"
+                                                design="Bold"
+                                            />
+                                            <m:Text
+                                                text="{path : 'context>/header_details/reference_number', formatter : '.formatter.getNullDetails'}"
+                                            />
+                                            <m:Label
+                                                text="Bank Name"
+                                                design="Bold"
+                                            />
+                                            <m:Text
+                                                text="{path : 'context>/header_details/bank_name', formatter : '.formatter.getNullDetails'}"
+                                            />
+                                            <m:Label
+                                                text="Bank Account Number"
+                                                design="Bold"
+                                            />
+                                            <m:Text
+                                                text="{path : 'context>/header_details/bank_account_number', formatter : '.formatter.getNullDetails'}"
+                                            />
+                                            <m:Label
+                                                text="IFSC Code"
+                                                design="Bold"
+                                            />
+                                            <m:Text
+                                                text="{path : 'context>/header_details/ifsc_code', formatter : '.formatter.getNullDetails'}"
+                                            />
+                                            <m:Label
+                                                text="Created By"
+                                                design="Bold"
+                                            />
+                                            <m:Text
+                                                text="{path : 'context>/approval_details/userDescription', formatter : '.formatter.getNullDetails'}"
+                                            />
+                                            <m:Label
+                                                text="OutStanding Balance"
+                                                design="Bold"
+                                            />
+                                            <m:Text
+                                                text="{path : 'context>/header_details/outstanding_balance', formatter : '.formatter.getNullDetails'}"
+                                            />
+                                        </f:SimpleForm>
+                                    </m:VBox>
+                                </ObjectPageSubSection>
+                            </subSections>
+                        </ObjectPageSection>
+                        <ObjectPageSection title="Payment Item Details">
+                            <!--<MessageStrip id="sbMsgId" text="test" showIcon="true" showCloseButton="true" visible="true" class="sapUiMediumMarginBottom"></MessageStrip>-->
+                            <subSections>
+                                <ObjectPageSubSection>
+                                    <table:Table
+                                        id="lineItemGrid"
+                                        rows="{path:'context>/items_details'}"
+                                        sort="line_item_number"
+                                        visibleRowCount="{context>/items_details/length}"
+                                        selectionMode="Single"
+                                        selectionBehavior="RowOnly"
+                                        width="100%"
+                                        enableColumnReordering="true"
+                                        rowSelectionChange="onSelectPoNumber"
+                                        enableCellFilter="true"
+                                        navigationMode="Paginator"
+                                    >
+                                        <table:columns>
+                                            <table:Column
+                                                label="Line Item Number"
+                                                width="150px"
+                                                autoResizable="true"
+                                                sortProperty="line_item_number"
+                                            >
+                                                <table:template>
+                                                    <m:Text
+                                                        text="{path: 'context>line_item_number', formatter: '.formatter.getNullDetails'}"
+                                                    />
+                                                </table:template>
+                                            </table:Column>
+
+                                            <table:Column
+                                                label="Amount (Local Currency)"
+                                                width="180px"
+                                                autoResizable="true"
+                                            >
+                                                <table:template>
+                                                    <m:Text
+                                                        text="{path: 'context>amount_local_currency', formatter: '.formatter.getNullDetails'}"
+                                                    />
+                                                </table:template>
+                                            </table:Column>
+                                            <table:Column
+                                                label="Reconciliation Account"
+                                                width="200px"
+                                                autoResizable="true"
+                                            >
+                                                <table:template>
+                                                    <m:Text
+                                                        text="{path: 'context>reconciliation_account', formatter: '.formatter.getNullDetails'}"
+                                                    />
+                                                </table:template>
+                                            </table:Column>
+                                            <table:Column
+                                                label="Business Place"
+                                                width="150px"
+                                                autoResizable="true"
+                                                visible="{localModel>/ApprovalAmountTxt}"
+                                            >
+                                                <table:template>
+                                                    <m:Text
+                                                        text="{path: 'context>business_place', formatter: '.formatter.getNullDetails'}"
+                                                    />
+                                                </table:template>
+                                            </table:Column>
+                                            <table:Column
+                                                label="Document Type"
+                                                width="150px"
+                                                autoResizable="true"
+                                                visible="{localModel>/ApprovalAmountTxt}"
+                                            >
+                                                <table:template>
+                                                    <m:Text
+                                                        text="{path: 'context>document_type', formatter: '.formatter.getNullDetails'}"
+                                                    />
+                                                </table:template>
+                                            </table:Column>
+
+                                            <table:Column
+                                                label="Baseline Date for Payment"
+                                                width="200px"
+                                                autoResizable="true"
+                                            >
+                                                <table:template>
+                                                    <m:Text
+                                                        text="{path: 'context>basline_date_of_payment', formatter: '.formatter.getNullDetails'}"
+                                                    />
+                                                </table:template>
+                                            </table:Column>
+
+                                            <table:Column
+                                                label="Due Date"
+                                                width="150px"
+                                                autoResizable="true"
+                                            >
+                                                <table:template>
+                                                    <m:Text
+                                                        text="{path: 'context>due_date', formatter: '.formatter.getNullDetails'}"
+                                                    />
+                                                </table:template>
+                                            </table:Column>
+
+                                            <table:Column
+                                                label="Cost Center"
+                                                width="150px"
+                                                autoResizable="true"
+                                                visible="{localModel>/ApprovalAmountTxt}"
+                                            >
+                                                <table:template>
+                                                    <m:Text
+                                                        text="{path: 'context>cost_center', formatter: '.formatter.getNullDetails'}"
+                                                    />
+                                                </table:template>
+                                            </table:Column>
+
+                                            <table:Column
+                                                label="Profit Center"
+                                                width="150px"
+                                                autoResizable="true"
+                                                visible="{localModel>/ApprovalAmountTxt}"
+                                            >
+                                                <table:template>
+                                                    <m:Text
+                                                        text="{path: 'context>profit_center', formatter: '.formatter.getNullDetails'}"
+                                                    />
+                                                </table:template>
+                                            </table:Column>
+
+                                            <table:Column
+                                                label="Tax Code"
+                                                width="120px"
+                                                autoResizable="true"
+                                                visible="{localModel>/ApprovalAmountTxt}"
+                                            >
+                                                <table:template>
+                                                    <m:Text
+                                                        text="{path: 'context>tax_code', formatter: '.formatter.getNullDetails'}"
+                                                    />
+                                                </table:template>
+                                            </table:Column>
+
+                                            <table:Column
+                                                label="Withholding Tax Code"
+                                                width="180px"
+                                                autoResizable="true"
+                                                visible="{localModel>/ApprovalAmountTxt}"
+                                            >
+                                                <table:template>
+                                                    <m:Text
+                                                        text="{path: 'context>withholding_tax_code', formatter: '.formatter.getNullDetails'}"
+                                                    />
+                                                </table:template>
+                                            </table:Column>
+
+                                            <table:Column
+                                                label="GR/IR Indicator"
+                                                width="150px"
+                                                autoResizable="true"
+                                                visible="{localModel>/ApprovalAmountTxt}"
+                                            >
+                                                <table:template>
+                                                    <m:Text
+                                                        text="{path: 'context>gr_ir_indicator', formatter: '.formatter.getNullDetails'}"
+                                                    />
+                                                </table:template>
+                                            </table:Column>
+
+                                            <table:Column
+                                                label="Purchase Order Number"
+                                                width="180px"
+                                                autoResizable="true"
+                                                visible="{localModel>/ApprovalAmountTxt}"
+                                            >
+                                                <table:template>
+                                                    <m:Text
+                                                        text="{path: 'context>purchase_order_number', formatter: '.formatter.getNullDetails'}"
+                                                    />
+                                                </table:template>
+                                            </table:Column>
+
+                                            <table:Column
+                                                label="Amount Paid"
+                                                width="150px"
+                                                autoResizable="true"
+                                            >
+                                                <table:template>
+                                                    <m:Text
+                                                        text="{path: 'context>amount_paid', formatter: '.formatter.getNullDetails'}"
+                                                    />
+                                                </table:template>
+                                            </table:Column>
+
+                                            <table:Column
+                                                label="Open Amount"
+                                                width="150px"
+                                                autoResizable="true"
+                                            >
+                                                <table:template>
+                                                    <m:Text
+                                                        text="{path: 'context>open_amount', formatter: '.formatter.getNullDetails'}"
+                                                    />
+                                                </table:template>
+                                            </table:Column>
+                                            <table:Column
+                                                label="Assignment"
+                                                width="150px"
+                                                autoResizable="true"
+                                            >
+                                                <table:template>
+                                                    <m:Text
+                                                        text="{path: 'context>assignment', formatter: '.formatter.getNullDetails'}"
+                                                    />
+                                                </table:template>
+                                            </table:Column>
+
+                                            <table:Column
+                                                label="Remark/Note"
+                                                width="200px"
+                                                autoResizable="true"
+                                            >
+                                                <table:template>
+                                                    <m:Text
+                                                        text="{path: 'context>remarks_notes', formatter: '.formatter.getNullDetails'}"
+                                                    />
+                                                </table:template>
+                                            </table:Column>
+                                            <!-- <table:Column label="Action" width="200px" autoResizable="true">
+  <table:template>
+    <m:HBox justifyContent="Start" alignItems="Center" >
+      <m:Button icon="sap-icon://accept" type="Accept" tooltip="Approve" press=".onApprovePress" />
+      <m:Button icon="sap-icon://decline" type="Reject" tooltip="Reject" press=".onRejectPress" />
+    </m:HBox>
+  </table:template>
+</table:Column> -->
+                                        </table:columns>
+                                    </table:Table>
+                                </ObjectPageSubSection>
+                            </subSections>
+                        </ObjectPageSection>
+                        <ObjectPageSection title="Comment">
+                            <subSections>
+                                <ObjectPageSubSection>
+                                    <m:TextArea
+                                        id="commentBox"
+                                        placeholder="Enter Your Comment"
+                                        value="{context>/approval_details/comment}"
+                                        growing="true"
+                                        growingMaxLines="7"
+                                        width="100%"
+                                    />
+                                </ObjectPageSubSection>
+                            </subSections>
+                        </ObjectPageSection>
+                    </sections>
+                </ObjectPageLayout>
+            </m:content>
+            <m:footer>
+            <m:OverflowToolbar>
+                <m:ToolbarSpacer/>
+                <m:Button
+                    text="Approve"
+                    type="Accept"
+                    icon="sap-icon://accept"
+                    press="onApprovePress"/>
+                <m:Button
+                    text="Reject"
+                    type="Reject"
+                    icon="sap-icon://decline"
+                    press="onRejectPress"/>
+            </m:OverflowToolbar>
+        </m:footer>
+        </m:Page>
+    <!-- </m:App> -->
+</mvc:View>

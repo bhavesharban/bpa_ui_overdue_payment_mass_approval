@@ -1,0 +1,131 @@
+{
+  "_version": "1.82.0",
+  "sap.app": {
+    "id": "overduepaymentapproval",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "applicationVersion": {
+      "version": "0.0.1"
+    },
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "resources": "resources.json",
+    "sourceTemplate": {
+      "id": "@sap/generator-fiori:basic",
+      "version": "1.20.3",
+      "toolsId": "ef7d8365-6b1d-487e-b975-3e970baacc59"
+    },
+    "crossNavigation": {
+      "inbounds": {
+        "overdue_payment_approval-display": {
+          "semanticObject": "overdue_payment_approval",
+          "action": "display",
+          "title": "{{overdue_payment_approval-display.flpTitle}}",
+          "signature": {
+            "parameters": {},
+            "additionalParameters": "allowed"
+          }
+        }
+      }
+    }
+  },
+  "sap.ui": {
+    "fullWidth": true,
+    "technology": "UI5",
+    "icons": {
+      "icon": "",
+      "favIcon": "",
+      "phone": "",
+      "phone@2": "",
+      "tablet": "",
+      "tablet@2": ""
+    },
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "sap.ui5": {
+    "flexEnabled": false,
+    "dependencies": {
+      "minUI5Version": "1.145.0",
+      "libs": {
+        "sap.ui.export": {},
+        "sap.m": {},
+        "sap.ui.core": {}
+      }
+    },
+    "contentDensities": {
+      "compact": true,
+      "cozy": true
+    },
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": {
+          "bundleName": "overduepaymentapproval.i18n.i18n"
+        }
+      }
+    },
+    "resources": {
+      "css": [
+        {
+          "uri": "css/style.css"
+        }
+      ]
+    },
+    "routing": {
+      "config": {
+        "routerClass": "sap.f.routing.Router",
+        "controlAggregation": "beginColumnPages",
+        "controlId": "flexiId",
+        "transition": "slide",
+        "type": "View",
+        "viewType": "XML",
+        "path": "overduepaymentapproval.view",
+        "async": true,
+        "viewPath": "overduepaymentapproval.view"
+      },
+      "routes": [
+        {
+          "name": "RouteMaster",
+          "pattern": ":?query:",
+          "target": [
+            "TargetMaster"
+          ]
+        },
+        {
+          "name": "SecondPage",
+          "pattern": "SecondPage/{Id}",
+          "target": [
+            "Second"
+          ]
+        }
+      ],
+      "targets": {
+        "TargetMaster": {
+          "id": "Master",
+          "name": "Master"
+        },
+        "Second": {
+          "viewType": "XML",
+          "transition": "slide",
+          "clearControlAggregation": false,
+          "viewName": "SecondPage",
+          "controlAggregation": "midColumnPages"
+        }
+      }
+    },
+    "rootView": {
+      "viewName": "overduepaymentapproval.view.App",
+      "type": "XML",
+      "id": "App",
+      "async": true
+    }
+  },
+  "sap.cloud": {
+    "public": true,
+    "service": "overduepaymentapproval"
+  }
+}

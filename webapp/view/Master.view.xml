@@ -1,0 +1,243 @@
+<mvc:View
+    controllerName="overduepaymentapproval.controller.Master"
+    xmlns="sap.m"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:smartTable="sap.ui.comp.smarttable"
+    xmlns:smartFilterBar="sap.ui.comp.smartfilterbar"
+    xmlns:core="sap.ui.core"
+    height="100%"
+    xmlns:fb="sap.ui.comp.filterbar"
+    xmlns:l="sap.ui.layout"
+    xmlns:grid="sap.ui.table" 
+    xmlns:sv="sap.ui.comp.smartvariants"
+    xmlns:f="sap.f" 
+    xmlns:m="sap.ui.table"
+    xmlns:app="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1"
+>
+    <Page
+        id="page"
+        title="Overdue Payments"
+        showHeader="false"
+    >
+        <content>
+            <!-- <smartFilterBar:SmartFilterBar
+                id="smartFilterBar"
+                persistencyKey="SmartFilterBarKey"
+                useToolbar="true"
+                search="onSearchTasks"
+            >
+                <smartFilterBar:controlConfiguration> -->
+
+            <!-- <Label text="Supplier Id "/>
+                    <Input id="supplierFilter" placeholder="Supplier Id" width="120px" class="sapUiTinyMarginBegin"/>
+
+                    <Label text="Accounting Doc"/>
+                    <Input id="docFilter" placeholder="Document No." width="120px" class="sapUiTinyMarginBegin"/> -->
+            <!--             
+                    <smartFilterBar:ControlConfiguration
+                        key="DocumentNumber"
+                        label="Document Number"
+                        visibleInAdvancedArea="true"
+                        mandatory="mandatory"
+                    >
+                        <smartFilterBar:customControl>
+                            <Input
+                                id="SupplierCode"
+                                showValueHelp="true"
+                                valueHelpRequest="onCustomerCodeValueHelpRequest"
+                            />
+                        </smartFilterBar:customControl>
+                    </smartFilterBar:ControlConfiguration>
+                </smartFilterBar:controlConfiguration>
+            </smartFilterBar:SmartFilterBar> -->
+
+            <!-- ================= SMART TABLE ================= -->
+
+            <f:DynamicPage
+                height="100%"
+                id="dynamicPage"
+                fitContent="true"
+            >
+
+                <f:header>
+
+                    <f:DynamicPageHeader>
+
+                        <fb:FilterBar
+                            id="filterBar"
+                            search="onSearchTasks"
+                            searchEnabled="true"
+                            showClearOnFB="true"
+                            clear="onClearFilters"
+                        >
+
+                            <fb:filterItems width="300px">
+
+                                <fb:FilterItem
+                                    name="Accounting Document No"
+                                    label="Accounting Doc No"
+                                    visibleInFilterBar="true"
+                                >
+
+                                    <fb:control>
+
+                                        <Input
+                                            id="docFilter"
+                                            placeholder="Accounting Document No"
+                                            showValueHelp="false"
+                                            valueHelpRequest="onSalesOfficesValueHelpRequest"
+                                        />
+
+                                    </fb:control>
+
+                                </fb:FilterItem>
+
+                                <fb:FilterItem
+                                    name="Supplier Code"
+                                    label="Supplier Code"
+                                    id="idSupplierLabel"
+                                    visibleInFilterBar="true"
+                                >
+
+                                    <fb:control>
+
+                                        <Input
+                                            id="supplierFilter"
+                                            showValueHelp="false"
+                                            valueHelpRequest="onSalesDealValueHelpRequest"
+                                            placeholder="Supplier Code"
+                                        />
+
+                                    </fb:control>
+
+                                </fb:FilterItem>
+
+                                <fb:FilterItem
+                                    name="Due Date"
+                                    label="Due Date"
+                                    visibleInFilterBar="false"
+                                >
+                                    <fb:control>
+
+                                        <DateRangeSelection
+                                            width="300px"
+                                            id="idDateRange"
+                                            change="handleChange"
+                                        />
+                                    </fb:control>
+                                </fb:FilterItem>
+                                <fb:FilterItem
+                                    name="Recipient Id"
+                                    label="Recipient Id"
+                                    id="idRecipientLabel"
+                                    visibleInFilterBar="true"
+                                >
+
+                                    <fb:control>
+                                        <Text
+                                            id="recipientFilter"
+                                        />
+                                    </fb:control>
+                                </fb:FilterItem>
+                            </fb:filterItems>
+
+                        </fb:FilterBar>
+
+                    </f:DynamicPageHeader>
+
+                </f:header>
+
+                <f:content>
+                    <smartTable:SmartTable
+                        entitySet="PaymentDetails"
+                        header="Overdue Payments ({= ${/PaymentDetails}.length })"
+                        showRowCount="false"
+                        tableType="ResponsiveTable"
+                        useVariantManagement="false"
+                        enableCopy="false"
+                        ignoreFromPersonalisation="false"
+                        showTablePersonalisation="true"
+                        enableExport="false" 
+                        beforeExport="onBeforeExport"
+                    
+                    >
+                    <smartTable:customToolbar>
+        <OverflowToolbar>
+
+            <ToolbarSpacer/>
+
+           
+            <Button
+                text="Approve"
+                type="Transparent"
+                visible="{oPropertyModel>/showButtons}"
+                press="onApprovePress"/>
+            <Button
+                text="Reject"
+                type="Transparent"
+                visible="false"
+                press="onRejectPress"/>
+
+             <Button
+            icon="sap-icon://excel-attachment"
+            press="onExportPress"/>
+
+ 
+        </OverflowToolbar>
+        </smartTable:customToolbar>
+                
+		
+                        <Table
+                            id="paymentTable"
+                            mode="MultiSelect"
+                            selectionChange="onTaskSelect"
+                            growingScrollToLoad="true"
+                            growingThreshold="5"
+                            items="{/PaymentDetails}"
+                        >
+                            <columns>
+                                <Column>
+                                    <Text text="Payment Request Details" />
+                                </Column>
+
+                                <Column>
+                                    <Text text="Due Date" />
+                                </Column>
+
+                                <Column>
+                                    <Text text="Task Id" />
+                                </Column>
+
+                                <Column>
+                                    <Text text="Created At" />
+                                </Column>
+
+                                <Column>
+                                    <Text text="Recipient" />
+                                </Column>
+                            </columns>
+
+                            <items>
+                                <ColumnListItem type="Active" press="onRowPress">
+                                    <cells>
+                                        <Text text="{subject}" />
+                                        <!-- <Text text="{dueDate}" /> -->
+                                        <Text text="{path:'dueDate',formatter:'.formatter.formatDate'}" />
+                                        <Text text="{id}" />
+                                        <!-- <Text text="{createdAt}" /> -->
+                                        <Text text="{path:'createdAt',formatter:'.formatter.formatDate'}" />
+                                        <Text text="{recipientUsers}"/>
+                                    </cells>
+                                </ColumnListItem>
+                            </items>
+                        </Table>
+                        <smartTable:layoutData>
+					<FlexItemData growFactor="1" baseSize="0%"/>
+				</smartTable:layoutData>
+                    </smartTable:SmartTable>
+                </f:content>
+
+            </f:DynamicPage>
+        </content>
+    </Page>
+</mvc:View>

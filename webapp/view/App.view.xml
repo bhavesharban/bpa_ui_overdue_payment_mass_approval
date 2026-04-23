@@ -1,0 +1,10 @@
+<mvc:View controllerName="overduepaymentapproval.controller.App"
+    displayBlock="true"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:f="sap.f"
+    >
+    <App id="app">
+    <f:FlexibleColumnLayout id="flexiId" layout="{layoutMod>/layout}" ></f:FlexibleColumnLayout>
+    </App>
+</mvc:View>
